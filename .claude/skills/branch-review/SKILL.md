@@ -2,7 +2,7 @@
 description: Review a ticket's branches, or one PR, before it merges. Asks the ai-brain first and stops with an error when it cannot answer (no grep fallback), reads the acceptance criteria of the whole Jira ticket family and the plan in ai-brain/sprints, diffs every branch the ticket has in every code repo without switching a checkout, finds what the change reaches outside the diff, runs the repo's own checks (scoped rubocop, eslint, type-check, react-doctor), and reviews the Rails half and the React half in parallel against each repo's CLAUDE.md, rules and ai-brain/docs/PRACTICES.md. The workspace's own facts come from ai-brain/profile/. Returns findings grouped by reason, each with its file and line, the change to make and sample syntax. A breaking change or an unmet acceptance criterion makes the verdict Request changes; KISS, DRY and best-approach findings are Suggestions that never block. Writes the round to ai-brain/sprints/<sprint>/reviews/<KEY>.md, where the brain reads it, and posts to GitHub only on a yes.
 argument-hint: "<PROJ-123 | jira-link | PR url | <repo>#<n>> [--repo <name>] [--no-post]"
 disable-model-invocation: true
-effort: max
+effort: xhigh
 allowed-tools: Read, Grep, Glob, Agent, AskUserQuestion, Bash(ai-brain/bin/ai-brain:*), Bash(ai-brain/bin/plan-doc path:*), Bash(ai-brain/bin/plan-doc show:*), Bash(ai-brain/bin/plan-doc edit:*), Bash(git -C:*), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr diff:*), Bash(gh pr checks:*), Bash(ls:*), Bash(grep:*), Bash(date:*), mcp__claude_ai_Atlassian__getAccessibleAtlassianResources, mcp__claude_ai_Atlassian__getJiraIssue, mcp__claude_ai_Atlassian__searchJiraIssuesUsingJql
 ---
 

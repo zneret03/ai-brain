@@ -2,7 +2,6 @@
 description: Build a ticket from the plan /plan wrote. Works the plan's action items and parity rows on the ticket branches, reusing what other features already built instead of writing a second copy, runs each repo's gates, then checks the change on the local stack the way its users will — real accounts, real buttons, no seeders — as each persona the acceptance criteria name, hunting the edge and worst cases a user would hit. Captures before and after screenshots, an mp4 and a GIF into ai-brain/sprints/<sprint>/evidence/<KEY>/, and on your yes commits, pushes and opens the PRs with the evidence uploaded on top. Starts from the ai-brain's brief of the ticket (plan, files to touch, services, open gaps, who built what) and ends by writing a Dev report into the plan in ai-brain/sprints. The product facts it needs (repos, entry points, test data, the recording driver) come from ai-brain/profile/.
 argument-hint: "<jira-link|PROJ-123> [--draft] [--no-pr]"
 disable-model-invocation: true
-effort: max
 allowed-tools: Read, Write, Edit, Grep, Glob, AskUserQuestion, SendUserFile, Bash(ls:*), Bash(grep:*), Bash(date:*), Bash(ffprobe:*), Bash(ai-brain/bin/ai-brain:*), Bash(ai-brain/bin/plan-doc path:*), Bash(ai-brain/bin/plan-doc show:*), Bash(ai-brain/bin/plan-doc edit:*), mcp__claude_ai_Atlassian__getAccessibleAtlassianResources, mcp__claude_ai_Atlassian__getJiraIssue, mcp__claude_ai_Atlassian__searchJiraIssuesUsingJql
 hooks:
   PostToolUse:

@@ -1,6 +1,7 @@
 ---
 description: Bug-hunt the feature currently in the working trees with Playwright — serial browser hunters over the surfaces the diff reaches, the developer fixes what they find, a hunter re-drives every fix, and the hunt's evidence folder beside the plan (ai-brain/sprints/<sprint>/evidence/<KEY>/hunt/) is written whether or not anything broke
 argument-hint: "[PROJ-123] [--scope <text>] [--families <a,b>] [--rounds N] [--fix-minor] [--no-fix] [--more-context <text|@path|url>] [--no-report] [--dry-run]"
+effort: xhigh
 allowed-tools: Bash(git status:*), Bash(git fetch:*), Bash(git switch:*), Bash(git checkout:*), Bash(git add:*), Bash(git commit:*), Bash(git push:*), Bash(git log:*), Bash(git diff:*), Bash(git rev-parse:*), Bash(git symbolic-ref:*), Bash(git show-ref:*), Bash(git ls-remote:*), Bash(git branch:*), Bash(git status), Bash(gh pr:*), Bash(gh repo:*), Bash(gh auth:*), Bash(curl:*), Bash(date:*), Bash(ls:*), Bash(cp:*), Bash(mkdir:*), Read, Write, Edit, Grep, Glob, Workflow, Skill, AskUserQuestion
 ---
 
