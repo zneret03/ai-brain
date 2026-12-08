@@ -2,7 +2,7 @@
 description: Plan a ticket from its Jira link — asks the ai-brain first for what is already planned and built, reads the ticket, its parent and every subtask (the AC of all of them), maps the files involved with the ai-brain, has backend and frontend agents verify that map in parallel (each asking the brain before it searches), asks clarifying questions, decides FE / BE / FE+BE (including the backend a frontend ticket needs to close its gaps), cuts the ticket branch, and writes the parity + action-item plan, with the files to touch and the services involved, to ai-brain/sprints/<sprint>/plan/<KEY>.md, gitignored and local. The workspace's own facts come from ai-brain/profile/. Returns the plan as categorized tables. Writes no code.
 argument-hint: "<jira-link|PROJ-123> [--figma <url>] [--more-context <text|@path|url>] [--sprint <slug>]"
 disable-model-invocation: true
-effort: max
+effort: xhigh
 allowed-tools: Bash(git -C:*), Bash(git status:*), Bash(git config:*), Bash(ls:*), Bash(mkdir:*), Bash(grep:*), Bash(date:*), Bash(ai-brain/bin/ai-brain:*), Bash(ai-brain/bin/plan-doc path:*), Bash(ai-brain/bin/plan-doc show:*), Bash(ai-brain/bin/plan-doc edit:*), Read, Write, Edit, Grep, Glob, Agent, AskUserQuestion, mcp__claude_ai_Atlassian__getAccessibleAtlassianResources, mcp__claude_ai_Atlassian__atlassianUserInfo, mcp__claude_ai_Atlassian__getJiraIssue, mcp__claude_ai_Atlassian__searchJiraIssuesUsingJql, mcp__claude_ai_Atlassian__getJiraIssueRemoteIssueLinks, mcp__claude_ai_Atlassian__getConfluencePage, mcp__claude_ai_Atlassian__fetch, mcp__claude_ai_Figma__get_metadata, mcp__claude_ai_Figma__get_screenshot, mcp__claude_ai_Figma__get_variable_defs
 ---
 
