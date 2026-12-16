@@ -35,15 +35,15 @@ Work with no ticket is `plan/chore-<slug>.md`.
 
 ## QA gates
 
-`/qa-demo` goes ahead only when **both** hold:
+`/qa-demo` goes ahead when the ticket's status is `Ready for QA` and **either** of these holds:
 
-- the ticket's status is `Ready for QA`;
+- the ticket has the label `ready-for-qa`;
 - the field `customfield_10000` (QA Status) is `To test`.
 
 The criteria are `customfield_10001`. The upload line, with the sign-in loader in the same call:
 
 ```bash
-JIRA_BASE_URL=https://jira.example.com QA_GATE_STATUS='Ready for QA' QA_GATE_FIELD=customfield_10000 QA_GATE_VALUE='To test' node $SKILL_DIR/attach.mjs <KEY> <run>/<KEY>-qa-demo.mp4 <run>/<KEY>-qa-demo.gif
+JIRA_BASE_URL=https://jira.example.com QA_GATE_STATUS='Ready for QA' QA_GATE_LABEL=ready-for-qa QA_GATE_FIELD=customfield_10000 QA_GATE_VALUE='To test' node $SKILL_DIR/attach.mjs <KEY> <run>/<KEY>-qa-demo.mp4 <run>/<KEY>-qa-demo.gif
 ```
 
 ## Writing to the tracker

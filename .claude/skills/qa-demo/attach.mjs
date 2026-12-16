@@ -2,7 +2,8 @@
 // Uploads a QA demo's media to one Jira ticket and prints, per file, the attachment id and the Media
 // Services id an ADF media node needs. Refuses a ticket outside the QA gate the environment sets.
 // Usage: node attach.mjs <KEY> <file>...   Needs JIRA_BASE_URL, JIRA_EMAIL, JIRA_API_TOKEN and QA_GATE_STATUS;
-// QA_GATE_FIELD with QA_GATE_VALUE adds a field to the gate (ai-brain/profile/TRACKER.md). Reuses same-named files.
+// QA_GATE_LABEL and QA_GATE_FIELD with QA_GATE_VALUE add to the gate, and either one passes it
+// (ai-brain/profile/TRACKER.md). Reuses same-named files.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,7 +15,7 @@ if (!/^[A-Z][A-Z0-9]+-\d+$/.test(key ?? '') || files.length === 0) {
   console.error('usage: node attach.mjs <KEY> <file>...');
   process.exit(2);
 }
-const { JIRA_BASE_URL, JIRA_EMAIL, JIRA_API_TOKEN, QA_GATE_STATUS, QA_GATE_FIELD, QA_GATE_VALUE } = process.env;
+const { JIRA_BASE_URL, JIRA_EMAIL, JIRA_API_TOKEN, QA_GATE_STATUS, QA_GATE_LABEL, QA_GATE_FIELD, QA_GATE_VALUE } = process.env;
 if (!JIRA_BASE_URL || !QA_GATE_STATUS || (QA_GATE_FIELD && !QA_GATE_VALUE)) {
   console.error('set JIRA_BASE_URL and QA_GATE_STATUS, and QA_GATE_VALUE with QA_GATE_FIELD: ai-brain/profile/TRACKER.md, QA gates.');
   process.exit(2);
@@ -49,13 +50,18 @@ async function mediaUuid(contentUrl) {
 }
 
 try {
-  const fields = ['status', 'attachment', ...(QA_GATE_FIELD ? [QA_GATE_FIELD] : [])].join(',');
+  const fields = ['status', 'labels', 'attachment', ...(QA_GATE_FIELD ? [QA_GATE_FIELD] : [])].join(',');
   const issue = await (await api(`/rest/api/3/issue/${key}?fields=${fields}`)).json();
   const status = issue.fields?.status?.name;
   const qaStatus = QA_GATE_FIELD ? issue.fields?.[QA_GATE_FIELD]?.value : undefined;
-  if (status !== QA_GATE_STATUS || (QA_GATE_FIELD && qaStatus !== QA_GATE_VALUE)) {
-    const need = QA_GATE_FIELD ? `"${QA_GATE_STATUS}" and "${QA_GATE_VALUE}"` : `"${QA_GATE_STATUS}"`;
-    console.error(`${key} is "${status}"${QA_GATE_FIELD ? ` with QA Status "${qaStatus ?? 'empty'}"` : ''}; uploads need ${need}.`);
+  const labels = issue.fields?.labels ?? [];
+  const signals = [
+    ...(QA_GATE_LABEL ? [{ need: `label "${QA_GATE_LABEL}"`, met: labels.includes(QA_GATE_LABEL) }] : []),
+    ...(QA_GATE_FIELD ? [{ need: `QA Status "${QA_GATE_VALUE}"`, met: qaStatus === QA_GATE_VALUE }] : []),
+  ];
+  if (status !== QA_GATE_STATUS || (signals.length && !signals.some(({ met }) => met))) {
+    const need = [`"${QA_GATE_STATUS}"`, signals.map((signal) => signal.need).join(' or ')].filter(Boolean).join(' with ');
+    console.error(`${key} is "${status}", labels [${labels.join(', ')}], QA Status "${qaStatus ?? 'empty'}"; uploads need ${need}.`);
     process.exit(2);
   }
 
