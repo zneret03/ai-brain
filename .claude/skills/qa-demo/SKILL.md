@@ -1,5 +1,5 @@
 ---
-description: Record a QA replication video for tickets that are ready for QA on the shared dev environment and post it to each ticket. Gated on the tracker's QA status (ai-brain/profile/TRACKER.md § QA gates); one scenario per acceptance criterion, each played as the persona the criterion names, on the one client the profile allows, with existing data, a visible cursor and captions, and your review before anything is posted. Never moves a ticket, edits a field, or saves data on the shared environment.
+description: Record a QA replication video for tickets that are ready for QA on the shared dev environment and post it to each ticket. Gated on the tracker's QA label or QA status, either one (ai-brain/profile/TRACKER.md § QA gates); one scenario per acceptance criterion, each played as the persona the criterion names, on the one client the profile allows, with existing data, a visible cursor and captions, and your review before anything is posted. Never moves a ticket, edits a field, or saves data on the shared environment.
 argument-hint: "<ticket-link|PROJ-123> [<ticket-link|PROJ-123> ...] [--no-post]"
 disable-model-invocation: true
 allowed-tools: Read, Write, Edit, Grep, Glob, AskUserQuestion, SendUserFile, Bash(git -C:*), Bash(ls:*), Bash(grep:*), Bash(date:*), Bash(ffprobe:*), mcp__claude_ai_Atlassian__getAccessibleAtlassianResources, mcp__claude_ai_Atlassian__atlassianUserInfo, mcp__claude_ai_Atlassian__getJiraIssue, mcp__claude_ai_Atlassian__searchJiraIssuesUsingJql
@@ -74,16 +74,19 @@ like all of `sprints/`, it is gitignored.
 
 ## Step 1 — gate every ticket
 
-`getJiraIssue` with `fields: [summary, status, issuetype, parent, assignee, <QA status field>, <criteria field>]`,
+`getJiraIssue` with `fields: [summary, status, issuetype, parent, assignee, labels, <QA status field>, <criteria field>]`,
 the two field ids from `ai-brain/profile/TRACKER.md` § QA gates (`getAccessibleAtlassianResources` gives the
 cloud id).
 
-A ticket goes ahead only when **both** hold, with the values TRACKER.md § QA gates gives:
+A ticket goes ahead when `status.name` is the gate status and **either** of these holds, with the values
+TRACKER.md § QA gates gives:
 
-- `status.name` is the gate status;
+- `labels` includes the gate label;
 - the QA status field has the gate `value`.
 
-Print `| Key | Title | Status | QA Status | Go |`. A ticket that fails the gate is reported with its real
+One is enough: a ticket with the label and an empty QA status goes ahead, and so does the reverse.
+
+Print `| Key | Title | Status | Label | QA Status | Go |`. A ticket that fails the gate is reported with its real
 values and left alone: never moved, never commented on. None go ahead: stop.
 
 ## Step 2 — what to show
